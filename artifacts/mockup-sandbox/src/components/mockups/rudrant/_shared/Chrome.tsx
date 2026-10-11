@@ -15,7 +15,7 @@ export function Brand() {
 export function Header({ onInquiry }: { onInquiry: (product: string) => void }) {
   return (
     <>
-      <div className="r-topline">A little crunch brings everyone closer</div>
+      <div className="r-topline">A considered take on familiar namkeen</div>
       <header className="r-header">
         <Brand />
         <nav className="r-nav" aria-label="Main menu">
@@ -24,7 +24,7 @@ export function Header({ onInquiry }: { onInquiry: (product: string) => void }) 
           <a href="/__mockup/preview/rudrant/Home#about">Our table</a>
         </nav>
         <button className="r-header-action" onClick={() => onInquiry("Namkeen range")}>
-          Ask on WhatsApp <span aria-hidden="true">↗</span>
+          Ask Rudrant <span aria-hidden="true">↗</span>
         </button>
       </header>
     </>
@@ -37,7 +37,7 @@ export function Footer() {
       <div className="r-footer-main">
         <div>
           <Brand />
-          <p className="r-footer-copy">The good kind of crunch, made for passing around the table.</p>
+          <p className="r-footer-copy">A temporary visual identity for familiar savoury snacks, gathered around the table.</p>
         </div>
         <div className="r-footer-links">
           <a href="/__mockup/preview/rudrant/Home#our-range">Explore snacks</a>
@@ -46,8 +46,8 @@ export function Footer() {
         </div>
       </div>
       <div className="r-footer-bottom">
-        <span>© Rudrant Namkeen · Temporary wordmark for visual prototype</span>
-        <span className="r-photo-note">Product photography is illustrative.</span>
+        <span>Rudrant Namkeen · Temporary identity for this visual prototype</span>
+        <span className="r-photo-note">All product photography shown is illustrative.</span>
       </div>
     </footer>
   );
@@ -95,7 +95,7 @@ export function ProductCard({ name, category, image }: { name: string; category:
   return (
     <a className="r-product-card" href={`/__mockup/preview/rudrant/Product?product=${encodeURIComponent(name)}`}>
       <div className="r-card-image">
-        <img src={image} alt={`Illustrative photograph for ${name}`} loading="lazy" />
+        <img src={image} alt={`Illustrative namkeen photography for ${name}`} loading="lazy" />
         <span className="r-card-mark" aria-hidden="true">↗</span>
       </div>
       <div className="r-card-info">

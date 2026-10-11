@@ -25,27 +25,28 @@ export function Home() {
           <img src="/__mockup/images/rudrant-hero.jpg" alt="" />
         </div>
         <div className="r-home-copy r-enter">
-          <span className="r-eyebrow">Rudrant Namkeen · A familiar favourite</span>
-          <h1>Pass the<br /><em>crunch.</em></h1>
-          <p>For tea-time, tiffin-time and all the little moments that bring everyone to the table.</p>
+          <span className="r-eyebrow">Rudrant Namkeen · A temporary identity</span>
+          <h1>Good things<br />go <em>around.</em></h1>
+          <p>Namkeen has a way of finding its place: beside a cup of chai, in the middle of the table, or passed to someone you love.</p>
           <div className="r-home-actions">
             <a className="r-button" href="#our-range">Find your favourite <span aria-hidden="true">↓</span></a>
             <button className="r-home-outline" onClick={() => setInquiry("Namkeen range")}>Ask us about namkeen <span aria-hidden="true">↗</span></button>
           </div>
-          <span className="r-hero-footnote">A little crunch, always.</span>
+          <span className="r-hero-footnote">A savoury pause, shared.</span>
         </div>
-        <div className="r-hero-sticker"><span>Good<br />things<br />to share</span><i aria-hidden="true">R</i></div>
+        <div className="r-hero-sticker"><span>For the<br />table<br />between us</span><i aria-hidden="true">R</i></div>
+        <span className="r-visually-hidden">Illustrative snack photography.</span>
       </section>
 
       <section className="r-marquee" aria-label="Rudrant snack moments">
-        <div>MADE FOR THE MIDDLE OF THE TABLE <span>·</span> TEA-TIME FAVOURITES <span>·</span> A LITTLE CRUNCH, ALWAYS <span>·</span></div>
+        <div>THE SNACK BOWL IN THE MIDDLE <span>·</span> A PAUSE BETWEEN THINGS <span>·</span> PASS IT AROUND <span>·</span></div>
       </section>
 
       <section className="r-category-section" id="categories">
         <div className="r-wrap">
           <div className="r-category-head">
-            <div><span className="r-eyebrow">Pick a little something</span><h2 className="r-section-title">What are you<br />in the mood for?</h2></div>
-            <p className="r-section-intro">From a bowl of gathiya to a mix made for sharing, there’s always room for one more favourite.</p>
+            <div><span className="r-eyebrow">A map of the range</span><h2 className="r-section-title">Start with<br />what you know.</h2></div>
+            <p className="r-section-intro">A few familiar corners of the namkeen shelf. Choose a category to see what’s in the Rudrant range.</p>
           </div>
           <div className="r-category-grid">
             {categories.map((category, index) => (
@@ -64,13 +65,13 @@ export function Home() {
       <section className="r-range-section" id="our-range">
         <div className="r-wrap">
           <div className="r-range-head">
-            <div><span className="r-eyebrow">Something for every bowl</span><h2 className="r-section-title">A range to<br />rummage through.</h2></div>
-            <p className="r-section-intro">Find the name you know or discover a new one. For current details, just ask us.</p>
+            <div><span className="r-eyebrow">The Rudrant selection</span><h2 className="r-section-title">A name for<br />every craving.</h2></div>
+            <p className="r-section-intro">Browse the catalogue by name or category. Product imagery is illustrative; ask Rudrant for current product details.</p>
           </div>
           <div className="r-discovery">
             <label className="r-search">
               <span className="r-visually-hidden">Search snacks</span>
-              <input value={search} onChange={(event) => { setSearch(event.target.value); setShowAll(false); }} placeholder="Search by snack or category…" />
+              <input value={search} onChange={(event) => { setSearch(event.target.value); setShowAll(false); }} placeholder="Search the range by name…" />
               <button type="button" aria-label="Search" onClick={() => document.querySelector<HTMLInputElement>(".r-search input")?.focus()}>
                 <svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" strokeWidth="1.7"/><path d="m16 16 4.2 4.2" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg>
               </button>
@@ -83,11 +84,11 @@ export function Home() {
           </div>
           <div className="r-product-grid">
             {visibleProducts.slice(0, showAll ? undefined : 8).map((product) => <ProductCard key={product.name} {...product} />)}
-            {visibleProducts.length === 0 && <div className="r-empty"><strong>No crunch by that name—yet.</strong><p>Try another search or choose a category above.</p></div>}
+              {visibleProducts.length === 0 && <div className="r-empty"><strong>Nothing by that name in this range.</strong><p>Try a different search or choose another category.</p></div>}
           </div>
           {visibleProducts.length > 8 && (
             <div className="r-range-more">
-              <span className="r-range-count">Showing a few from the range</span>
+              <span className="r-range-count">Showing {Math.min(8, visibleProducts.length)} of {visibleProducts.length} names</span>
               <button className="r-text-link r-show-more" onClick={() => setShowAll(true)}>See the full selection <span>↗</span></button>
             </div>
           )}
@@ -97,19 +98,19 @@ export function Home() {
       <section className="r-table-story" id="about">
         <div className="r-story-photo"><img src="/__mockup/images/rudrant-snacks.jpg" alt="Illustrative assortment of crunchy namkeen" loading="lazy" /></div>
         <div className="r-story-copy">
-          <span className="r-eyebrow">A place at the table</span>
-          <h2>Some things<br />just taste like<br /><em>together.</em></h2>
-          <p>A bowl opened in the afternoon. A handful passed across the room. Familiar snacks find their way into the small, good moments of the day.</p>
-          <a className="r-text-link" href="#our-range">Come find your kind of crunch <span>→</span></a>
+          <span className="r-eyebrow">An everyday ritual</span>
+          <h2>Set out a bowl.<br /><em>Stay awhile.</em></h2>
+          <p>That small pause before the next thing. The bowl that makes its way around. Namkeen belongs to the unplanned moments that turn into time together.</p>
+          <a className="r-text-link" href="#our-range">Explore the range <span>→</span></a>
         </div>
-        <span className="r-story-stamp">RUDRANT<br />NAMKEEN</span>
+        <span className="r-story-stamp">RUDRANT<br />NAMKEEN<br />ILLUSTRATIVE</span>
       </section>
 
       <section className="r-family-strip">
         <div className="r-wrap r-family-inner">
           <div className="r-family-mark" aria-hidden="true">R</div>
-          <div><span className="r-eyebrow">Want to know more?</span><h2>Let’s talk snacks.</h2><p>Ask us about a favourite, or tell us what you’re looking for.</p></div>
-          <button className="r-button r-button--light" onClick={() => setInquiry("Namkeen range")}>Prepare a WhatsApp enquiry <span aria-hidden="true">↗</span></button>
+          <div><span className="r-eyebrow">Questions about a favourite?</span><h2>Let’s talk namkeen.</h2><p>Make a local WhatsApp message preview to ask about the range.</p></div>
+          <button className="r-button r-button--light" onClick={() => setInquiry("Namkeen range")}>Preview an enquiry <span aria-hidden="true">↗</span></button>
         </div>
       </section>
       <Footer />

@@ -1,6 +1,6 @@
-# [Project name]
+# Rudrant Namkeen Website Design
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Visual prototypes for Rudrant's namkeen catalogue website, intended for rudrantnamkeen.com.
 
 ## Run & Operate
 
@@ -30,11 +30,14 @@ _Populate as you build — non-obvious choices a reader couldn't infer from the 
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+The user requested home and product-detail page designs before building a live website. The eventual site is an ecommerce-style product catalogue with WhatsApp inquiries, not a cart or checkout store.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Brand name: Rudrant. Use a temporary logo until the user supplies their logo.
+- No cart, card payments or checkout; inquiries go to WhatsApp.
+- Product names come from the supplied catalogue. Prices, pack sizes, ingredients, product photos and WhatsApp number have not yet been supplied.
+- Current scope is a visual prototype only; do not build or publish the live site until requested.
 
 ## Gotchas
 

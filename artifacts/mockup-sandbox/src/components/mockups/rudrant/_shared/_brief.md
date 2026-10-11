@@ -1,0 +1,12 @@
+# Rudrant visual prototype
+
+Create Home.tsx and Product.tsx in the parent folder, with shared styling and reusable chrome in this _shared folder.
+The user requested a home page and an ecommerce-style product page for Rudrant namkeen at rudrantnamkeen.com. This is design-only, not a live store. No cart, checkout, accounts, payment or backend.
+Use a temporary typographic logo. Product photographs are illustrative placeholders, not Rudrant's actual products.
+No WhatsApp number, confirmed prices, sizes, ingredients, certifications or shipping policy have been provided. Do not invent those. Inquiry buttons can open a local preview of a drafted WhatsApp message, clearly labelled as a preview, without actually sending it.
+Home requirements: cover hero banner, basic menu, categories, working local product search, snack product discovery and inquiry CTAs.
+Product requirements: ecommerce-style image/detail arrangement, product information, inquiry CTA, related products at bottom.
+Suggested categories: Gathiya, Sev, Mixes & Bhel, Chewda, Dal & Kathol, Traditional Snacks, Sticks.
+Real product names: Masala gathiya, Vanela gathiya, Champakali gathiya, Gagan gathiya, Bhavnagari gathiya, Mori papdi, Plain sev, Nylon sev, Medium sev, Gariyadhar moli kali, Gariyadhar tikhi kali, Garlic sev, Bhatha kani, Garlic kani, Methi kani, Aaloo sev, Fudina sev, Rajwadi mix, Tikha mitha mix, Pineapple mix, Bombay mix, Navratan mix, Punjabi mix, Nadiyadi mix, Garlic mix, Tikha bhel, Golden tikha, Golden mitha, Rudrant bhel mix, Chat masti, Chana dal, Mix kathol, Dal moth, Sp.makai mix, Tikha farali chewda, Mitha farali chewda, Fulwadi, Sing bhajiya, Limbu mari bhajiya, soup sev, Masala sing, Soya selfie stick, Manchurian selfie stick, Tomato selfie stick, Papad makai chewda, Punjabi tadka, Tikha gathiya, Ratlami sev, Diet chewda, Green lasan bhel, BUTTER CHAKRI, KATHOL SCHEZWAN STICKS, Kathol Manchurian, Kathol soyastick, Kathol tomato sticks, Plain boondi, Masala boondi, Marvadi mix, Manglori mix, Tikhi fafdi, Chat puri, Papad makai mix, Surti mix, Papad poha, Vanela methi gathiya, Chokha poha chewda, Collegen bhel, Kumbhaniya gathiya, Moong dal, Patra gathiya.
+The source catalogue has 71 numbered entries, including Punjabi tadka twice; show no misleading exact unique-product count.
+Competitor inspiration: Bhole G Namkeen uses best-seller cards and categories; Gokul Snacks uses branded food imagery and snack-range discovery. Do not copy their images, brand or claims.

@@ -1,13 +1,18 @@
-# Hosting Rudrant outside Replit
+# Hosting Rudrant on a Contabo VPS
 
 The storefront is a normal React/Vite build. Its API is a Node.js/Express service backed by PostgreSQL. New product photos use S3-compatible object storage. The application does not require Replit Auth, App Storage, Replit databases, or Replit APIs.
 
-## Requirements
+Contabo provides the VPS; it does not automatically provide the app's database or image bucket. Choose a PostgreSQL service and S3-compatible storage separately, or operate them yourself.
 
-- Node.js 22 or newer and pnpm
-- A PostgreSQL database
-- An S3-compatible bucket for product images added later in the admin
-- A Node host and static web host that can share one site origin, or a reverse proxy that routes `/api` to the Node service
+## VPS and domain setup
+
+Use an Ubuntu or Debian VPS with a public IPv4 address. In Contabo's control panel, note the assigned address, then point the domain's DNS records to it:
+
+- `A` record for `@` → the VPS IPv4 address
+- `A` record for `www` → the same address, or a `CNAME` from `www` to the apex domain
+- Add an `AAAA` record only if IPv6 is configured and reachable on the VPS
+
+Allow SSH, HTTP, and HTTPS through the VPS firewall. Install Node.js 22 or newer, pnpm, PostgreSQL client tools, and Nginx. Keep SSH access restricted to trusted accounts and keys.
 
 ## Environment
 
@@ -56,6 +61,35 @@ pnpm --filter @workspace/api-server run start
 ```
 
 The website's static files are written to `artifacts/rudrant-shop/dist/public`. Serve that directory from the website root. Run the API with the host-provided `PORT` and route `/api` to that service on the same origin. Same-origin routing is required for the secure admin cookie; do not expose the admin API through a permissive wildcard CORS policy.
+
+For a single VPS, a straightforward setup is Nginx serving the static build and proxying `/api/` to the API listening only on `127.0.0.1`. Keep the API running with a process manager such as systemd so it restarts after a reboot. For example, configure `PORT=3001` in the API service environment and use an Nginx site like this, replacing the domain and build directory with the actual values:
+
+```nginx
+server {
+    listen 80;
+    server_name rudrantnamkeen.com www.rudrantnamkeen.com;
+
+    root /var/www/rudrant/artifacts/rudrant-shop/dist/public;
+    index index.html;
+
+    location /api/ {
+        proxy_pass http://127.0.0.1:3001;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
+```
+
+Use a systemd service (or an equivalent process manager) for `pnpm --filter @workspace/api-server run start`, with the project directory as its working directory and the server-only variables from the environment section below. Do not place the admin password hash, session secret, database credentials, or S3 credentials in the website build or in a public file. Set `TRUST_PROXY=1` when the API sits behind this single Nginx proxy.
+
+After DNS points to the VPS and the HTTP site responds, enable HTTPS with a trusted certificate (for example, Let's Encrypt using Certbot for Nginx). Keep HTTP redirected to HTTPS once TLS is working.
 
 The API serves a dynamic sitemap at `/api/sitemap.xml`, including published product pages. The bundled `robots.txt` points search engines to it and excludes the admin routes.
 

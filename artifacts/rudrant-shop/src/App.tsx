@@ -88,7 +88,7 @@ function apiErrorMessage(error: unknown, fallback: string) {
 
 function Brand() {
   return <Link className="r-brand" href="/" aria-label="Rudrant home">
-    <span className="r-brand-word">rudrant</span>
+    <img className="r-brand-logo" src="/images/brand/rudrant-logo.webp" alt="Rudrant Foods" />
     <span className="r-brand-note">Namkeen · A little crunch, always</span>
   </Link>;
 }
@@ -295,7 +295,7 @@ function InquiryLink({ product, className, children }: { product: string; classN
 }
 
 function AdminBrand() {
-  return <Link className="r-brand" href="/admin"><span className="r-brand-word">rudrant</span><span className="r-brand-note">Catalogue desk</span></Link>;
+  return <Link className="r-brand" href="/admin"><img className="r-brand-logo" src="/images/brand/rudrant-logo.webp" alt="Rudrant Foods" /><span className="r-brand-note">Catalogue desk</span></Link>;
 }
 
 function AdminShell({ children, active }: { children: React.ReactNode; active: string }) {

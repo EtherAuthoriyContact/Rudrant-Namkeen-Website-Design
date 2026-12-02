@@ -1,0 +1,1 @@
+- [External hosting](external-hosting.md) — Rudrant's intended external host is Contabo.

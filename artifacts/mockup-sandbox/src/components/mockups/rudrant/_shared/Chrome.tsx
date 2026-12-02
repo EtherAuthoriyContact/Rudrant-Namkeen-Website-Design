@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { categories } from "./data";
+import { getWhatsAppLink } from "./whatsapp";
 
 type InquiryProps = { open: boolean; product: string; onClose: () => void };
 
@@ -46,8 +47,8 @@ export function Footer() {
         </div>
       </div>
       <div className="r-footer-bottom">
-        <span>Rudrant Namkeen · Temporary identity for this visual prototype</span>
-        <span className="r-photo-note">All product photography shown is illustrative.</span>
+          <span>Rudrant Namkeen · Temporary wordmark for this preview</span>
+          <span className="r-photo-note">Product and packaging photos supplied by Rudrant.</span>
       </div>
     </footer>
   );
@@ -64,6 +65,7 @@ export function InquiryDialog({ open, product, onClose }: InquiryProps) {
   }, [open, onClose]);
   useEffect(() => { if (!open) setCopied(false); }, [open]);
   if (!open) return null;
+  const whatsappLink = getWhatsAppLink(message);
   const copyMessage = async () => {
     try {
       await navigator.clipboard.writeText(message);
@@ -84,8 +86,15 @@ export function InquiryDialog({ open, product, onClose }: InquiryProps) {
         </div>
         <span className="r-preview-label">WhatsApp message preview</span>
         <div className="r-message-preview">{message}</div>
-        <p className="r-dialog-caption">This is only a local preview. Nothing will be sent, and no contact number is configured.</p>
-        <button className="r-button" onClick={copyMessage}>{copied ? "Message copied" : "Copy message"} <span aria-hidden="true">↗</span></button>
+        <p className="r-dialog-caption">
+          {whatsappLink
+            ? "Continue to WhatsApp with this draft, then review and send it there."
+            : "The WhatsApp number is not configured for this preview yet."}
+        </p>
+        <div className="r-dialog-actions">
+          {whatsappLink && <a className="r-button" href={whatsappLink} target="_blank" rel="noopener noreferrer">Continue in WhatsApp <span aria-hidden="true">↗</span></a>}
+          <button className="r-dialog-copy" onClick={copyMessage}>{copied ? "Message copied" : "Copy message"}</button>
+        </div>
       </section>
     </div>
   );
@@ -95,7 +104,7 @@ export function ProductCard({ name, category, image }: { name: string; category:
   return (
     <a className="r-product-card" href={`/__mockup/preview/rudrant/Product?product=${encodeURIComponent(name)}`}>
       <div className="r-card-image">
-        <img src={image} alt={`Illustrative namkeen photography for ${name}`} loading="lazy" />
+        <img src={image} alt={`Rudrant product photo for ${name}`} loading="lazy" />
         <span className="r-card-mark" aria-hidden="true">↗</span>
       </div>
       <div className="r-card-info">

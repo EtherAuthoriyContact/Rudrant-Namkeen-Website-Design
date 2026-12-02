@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import "./_shared/styles.css";
 import { Footer, Header, InquiryDialog, ProductCard } from "./_shared/Chrome";
-import { categories, products } from "./_shared/data";
+import { categories, homePhotography, products } from "./_shared/data";
 
 export function Home() {
   const [activeCategory, setActiveCategory] = useState("All snacks");
@@ -22,7 +22,7 @@ export function Home() {
       <Header onInquiry={setInquiry} />
       <section className="r-home-hero">
         <div className="r-home-photo" aria-hidden="true">
-          <img src="/__mockup/images/rudrant-hero.jpg" alt="" />
+          <img src={homePhotography.hero} alt="" fetchPriority="high" />
         </div>
         <div className="r-home-copy r-enter">
           <span className="r-eyebrow">Rudrant Namkeen · A temporary identity</span>
@@ -35,7 +35,7 @@ export function Home() {
           <span className="r-hero-footnote">A savoury pause, shared.</span>
         </div>
         <div className="r-hero-sticker"><span>For the<br />table<br />between us</span><i aria-hidden="true">R</i></div>
-        <span className="r-visually-hidden">Illustrative snack photography.</span>
+        <span className="r-visually-hidden">Rudrant branded product photography.</span>
       </section>
 
       <section className="r-marquee" aria-label="Rudrant snack moments">
@@ -52,7 +52,7 @@ export function Home() {
             {categories.map((category, index) => (
               <a key={category.name} href="#our-range" className={`r-category-tile r-category-${category.color} r-enter r-delay-${(index % 3) + 1}`} onClick={() => setActiveCategory(category.name)}>
                 <span className="r-category-number">0{index + 1}</span>
-              <span className="r-category-glyph" aria-hidden="true">{["G", "S", "M", "C", "D", "T", "S"][index]}</span>
+              <span className="r-category-glyph" aria-hidden="true">{category.name[0]}</span>
                 <strong>{category.name}</strong>
                 <small>{category.note}</small>
                 <span className="r-category-arrow" aria-hidden="true">↗</span>
@@ -66,7 +66,7 @@ export function Home() {
         <div className="r-wrap">
           <div className="r-range-head">
             <div><span className="r-eyebrow">The Rudrant selection</span><h2 className="r-section-title">A name for<br />every craving.</h2></div>
-            <p className="r-section-intro">Browse the catalogue by name or category. Product imagery is illustrative; ask Rudrant for current product details.</p>
+            <p className="r-section-intro">Browse Rudrant’s product names by category. For current product details, send an enquiry.</p>
           </div>
           <div className="r-discovery">
             <label className="r-search">
@@ -96,14 +96,14 @@ export function Home() {
       </section>
 
       <section className="r-table-story" id="about">
-        <div className="r-story-photo"><img src="/__mockup/images/rudrant-snacks.jpg" alt="Illustrative assortment of crunchy namkeen" loading="lazy" /></div>
+        <div className="r-story-photo"><img src={homePhotography.story} alt="Rudrant Masala Gathiya product photography" loading="lazy" /></div>
         <div className="r-story-copy">
           <span className="r-eyebrow">An everyday ritual</span>
           <h2>Set out a bowl.<br /><em>Stay awhile.</em></h2>
           <p>That small pause before the next thing. The bowl that makes its way around. Namkeen belongs to the unplanned moments that turn into time together.</p>
           <a className="r-text-link" href="#our-range">Explore the range <span>→</span></a>
         </div>
-        <span className="r-story-stamp">RUDRANT<br />NAMKEEN<br />ILLUSTRATIVE</span>
+        <span className="r-story-stamp">RUDRANT<br />NAMKEEN<br />PRODUCTS</span>
       </section>
 
       <section className="r-family-strip">

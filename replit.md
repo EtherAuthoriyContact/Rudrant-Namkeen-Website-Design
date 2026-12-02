@@ -1,6 +1,6 @@
-# Rudrant Namkeen Website Design
+# Rudrant Namkeen Storefront
 
-Visual prototypes for Rudrant's namkeen catalogue website, intended for rudrantnamkeen.com.
+An external-hostable Rudrant namkeen catalogue website for rudrantnamkeen.com, with a customer storefront, WhatsApp inquiries, and a protected product/category admin.
 
 ## Run & Operate
 
@@ -9,7 +9,10 @@ Visual prototypes for Rudrant's namkeen catalogue website, intended for rudrantn
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
+- `pnpm --filter @workspace/db run seed` — seed the initial Rudrant catalogue into an empty products table
+- `pnpm --filter @workspace/api-server run hash-admin-password` — generate an admin password hash interactively
 - Required env: `DATABASE_URL` — Postgres connection string
+- See `docs/external-hosting.md` and `.env.example` for portable external deployment and storage configuration.
 
 ## Stack
 
@@ -30,18 +33,22 @@ _Populate as you build — non-obvious choices a reader couldn't infer from the 
 
 ## Product
 
-The user requested home and product-detail page designs before building a live website. The eventual site is an ecommerce-style product catalogue with WhatsApp inquiries, not a cart or checkout store.
+The live site is an ecommerce-style product catalogue with WhatsApp inquiries, not a cart or checkout store. The customer storefront and admin are in `artifacts/rudrant-shop`; the shared API and database are implemented in `artifacts/api-server` and `lib/db`.
 
 ## User preferences
 
 - Brand name: Rudrant. Use a temporary logo until the user supplies their logo.
 - No cart, card payments or checkout; inquiries go to WhatsApp.
-- Product names come from the supplied catalogue. Prices, pack sizes, ingredients, product photos and WhatsApp number have not yet been supplied.
-- Current scope is a visual prototype only; do not build or publish the live site until requested.
+- WhatsApp number: `+91 92651 79592`; configure it with `VITE_RUDRANT_WHATSAPP_NUMBER`.
+- Product names and photography come from the supplied catalogue. Do not invent prices, pack sizes, ingredients, or product claims.
+- Build for standard Node.js, PostgreSQL (`DATABASE_URL`), and S3-compatible image storage. Do not make the live app depend on Replit Auth, App Storage, or Replit-only APIs.
+- Admin sign-in uses `ADMIN_EMAIL`, a scrypt `ADMIN_PASSWORD_HASH`, and `SESSION_SECRET`; never commit or print credentials.
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- External hosting should serve the Vite build and proxy `/api` to the Express server on the same origin so the admin cookie works without permissive cross-origin settings.
+- Product uploads require an S3-compatible bucket and public read/CDN URL. Configure bucket CORS for the public website origin and `PUT` uploads.
+- Apply checked-in database migrations to a new external Postgres database, then run the catalogue seed once. Do not rely on data in the Replit development database for the external deployment.
 
 ## Pointers
 

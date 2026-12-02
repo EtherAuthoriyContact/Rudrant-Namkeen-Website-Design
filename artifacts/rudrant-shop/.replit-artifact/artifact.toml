@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Rudrant Namkeen Storefront"
+description = "A responsive Rudrant namkeen product catalogue and secure admin console. Customers can browse products and ask about items through WhatsApp; administrators can maintain categories, product listings, and photography. The app is designed for deployment on standard Node.js, PostgreSQL, and S3-compatible hosting without Replit-specific services."
+version = "1.0.0"
+id = "artifacts/rudrant-shop"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23796
+
+[services.development]
+run = "pnpm --filter @workspace/rudrant-shop run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/rudrant-shop", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/rudrant-shop/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23796"
+BASE_PATH = "/"

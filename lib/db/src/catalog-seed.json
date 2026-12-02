@@ -1,0 +1,690 @@
+{
+  "categories": [
+    {
+      "name": "Gathiya",
+      "slug": "gathiya",
+      "sortOrder": 0
+    },
+    {
+      "name": "Sev",
+      "slug": "sev",
+      "sortOrder": 1
+    },
+    {
+      "name": "Mixes & Bhel",
+      "slug": "mixes-bhel",
+      "sortOrder": 2
+    },
+    {
+      "name": "Chewda",
+      "slug": "chewda",
+      "sortOrder": 3
+    },
+    {
+      "name": "Dal & Kathol",
+      "slug": "dal-kathol",
+      "sortOrder": 4
+    },
+    {
+      "name": "Traditional Snacks",
+      "slug": "traditional-snacks",
+      "sortOrder": 5
+    }
+  ],
+  "products": [
+    {
+      "name": "Bhavnagari Gathiya",
+      "slug": "bhavnagari-gathiya",
+      "categorySlug": "gathiya",
+      "sortOrder": 0,
+      "images": [
+        {
+          "url": "/images/products/pack-bhavnagari-gathiya.webp",
+          "alt": "Photo of Bhavnagari Gathiya",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Gagan Gathiya",
+      "slug": "gagan-gathiya",
+      "categorySlug": "gathiya",
+      "sortOrder": 1,
+      "images": [
+        {
+          "url": "/images/products/pack-gagan-gathiya.webp",
+          "alt": "Photo of Gagan Gathiya",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Jara Gathiya",
+      "slug": "jara-gathiya",
+      "categorySlug": "gathiya",
+      "sortOrder": 2,
+      "images": [
+        {
+          "url": "/images/products/pack-jara-gathiya.webp",
+          "alt": "Photo of Jara Gathiya",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Kumbhaniya Gathiya",
+      "slug": "kumbhaniya-gathiya",
+      "categorySlug": "gathiya",
+      "sortOrder": 3,
+      "images": [
+        {
+          "url": "/images/products/pack-kumbhaniya-gathiya.webp",
+          "alt": "Photo of Kumbhaniya Gathiya",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Masala Gathiya",
+      "slug": "masala-gathiya",
+      "categorySlug": "gathiya",
+      "sortOrder": 4,
+      "images": [
+        {
+          "url": "/images/products/bowl-masala-gathiya-1.webp",
+          "alt": "Photo of Masala Gathiya",
+          "objectKey": null
+        },
+        {
+          "url": "/images/products/pack-masala-gathiya.webp",
+          "alt": "Photo of Masala Gathiya",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Patra Gathiya",
+      "slug": "patra-gathiya",
+      "categorySlug": "gathiya",
+      "sortOrder": 5,
+      "images": [
+        {
+          "url": "/images/products/bowl-patra-gathiya.webp",
+          "alt": "Photo of Patra Gathiya",
+          "objectKey": null
+        },
+        {
+          "url": "/images/products/pack-patra-gathiya.webp",
+          "alt": "Photo of Patra Gathiya",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Tikha Gathiya",
+      "slug": "tikha-gathiya",
+      "categorySlug": "gathiya",
+      "sortOrder": 6,
+      "images": [
+        {
+          "url": "/images/products/bowl-tikha-gathiya.webp",
+          "alt": "Photo of Tikha Gathiya",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Vanela Gathiya",
+      "slug": "vanela-gathiya",
+      "categorySlug": "gathiya",
+      "sortOrder": 7,
+      "images": [
+        {
+          "url": "/images/products/bowl-vanela-gathiya.webp",
+          "alt": "Photo of Vanela Gathiya",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Fudina Sev",
+      "slug": "fudina-sev",
+      "categorySlug": "sev",
+      "sortOrder": 8,
+      "images": [
+        {
+          "url": "/images/products/pack-fudina-sev.webp",
+          "alt": "Photo of Fudina Sev",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Plain Sev",
+      "slug": "plain-sev",
+      "categorySlug": "sev",
+      "sortOrder": 9,
+      "images": [
+        {
+          "url": "/images/products/bowl-plain-sev-1.webp",
+          "alt": "Photo of Plain Sev",
+          "objectKey": null
+        },
+        {
+          "url": "/images/products/bowl-plain-sev-2.webp",
+          "alt": "Photo of Plain Sev",
+          "objectKey": null
+        },
+        {
+          "url": "/images/products/bowl-plain-sev-3.webp",
+          "alt": "Photo of Plain Sev",
+          "objectKey": null
+        },
+        {
+          "url": "/images/products/pack-plain-sev.webp",
+          "alt": "Photo of Plain Sev",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Medium Sev",
+      "slug": "medium-sev",
+      "categorySlug": "sev",
+      "sortOrder": 10,
+      "images": [
+        {
+          "url": "/images/products/bowl-medium-sev-1.webp",
+          "alt": "Photo of Medium Sev",
+          "objectKey": null
+        },
+        {
+          "url": "/images/products/bowl-medium-sev-2.webp",
+          "alt": "Photo of Medium Sev",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Ratlami Sev",
+      "slug": "ratlami-sev",
+      "categorySlug": "sev",
+      "sortOrder": 11,
+      "images": [
+        {
+          "url": "/images/products/bowl-ratlami-sev-1.webp",
+          "alt": "Photo of Ratlami Sev",
+          "objectKey": null
+        },
+        {
+          "url": "/images/products/bowl-ratlami-sev-3.webp",
+          "alt": "Photo of Ratlami Sev",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Soup Sev",
+      "slug": "soup-sev",
+      "categorySlug": "sev",
+      "sortOrder": 12,
+      "images": [
+        {
+          "url": "/images/products/bowl-soup-sev.webp",
+          "alt": "Photo of Soup Sev",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Tikhi Sev",
+      "slug": "tikhi-sev",
+      "categorySlug": "sev",
+      "sortOrder": 13,
+      "images": [
+        {
+          "url": "/images/products/bowl-tikhi-sev-2.webp",
+          "alt": "Photo of Tikhi Sev",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Garlic Mix",
+      "slug": "garlic-mix",
+      "categorySlug": "mixes-bhel",
+      "sortOrder": 14,
+      "images": [
+        {
+          "url": "/images/products/pack-garlic-mix.webp",
+          "alt": "Photo of Garlic Mix",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Manglori Mix",
+      "slug": "manglori-mix",
+      "categorySlug": "mixes-bhel",
+      "sortOrder": 15,
+      "images": [
+        {
+          "url": "/images/products/pack-manglori-mix.webp",
+          "alt": "Photo of Manglori Mix",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Papad Makai Mix",
+      "slug": "papad-makai-mix",
+      "categorySlug": "mixes-bhel",
+      "sortOrder": 16,
+      "images": [
+        {
+          "url": "/images/products/bowl-papad-makai-1.webp",
+          "alt": "Photo of Papad Makai Mix",
+          "objectKey": null
+        },
+        {
+          "url": "/images/products/bowl-papad-makai-4.webp",
+          "alt": "Photo of Papad Makai Mix",
+          "objectKey": null
+        },
+        {
+          "url": "/images/products/pack-papad-makai-mix.webp",
+          "alt": "Photo of Papad Makai Mix",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Rajwadi Mix",
+      "slug": "rajwadi-mix",
+      "categorySlug": "mixes-bhel",
+      "sortOrder": 17,
+      "images": [
+        {
+          "url": "/images/products/bowl-rajwadi-mix.webp",
+          "alt": "Photo of Rajwadi Mix",
+          "objectKey": null
+        },
+        {
+          "url": "/images/products/bowl-rajwadi-mix-2.webp",
+          "alt": "Photo of Rajwadi Mix",
+          "objectKey": null
+        },
+        {
+          "url": "/images/products/pack-rajwadi-mix.webp",
+          "alt": "Photo of Rajwadi Mix",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Rudrant Bhel Mix",
+      "slug": "rudrant-bhel-mix",
+      "categorySlug": "mixes-bhel",
+      "sortOrder": 18,
+      "images": [
+        {
+          "url": "/images/products/bowl-rudrant-bhel-front-2.webp",
+          "alt": "Photo of Rudrant Bhel Mix",
+          "objectKey": null
+        },
+        {
+          "url": "/images/products/bowl-rudrant-bhel-1.webp",
+          "alt": "Photo of Rudrant Bhel Mix",
+          "objectKey": null
+        },
+        {
+          "url": "/images/products/pack-rudrant-bhel-mix.webp",
+          "alt": "Photo of Rudrant Bhel Mix",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Surti Mix",
+      "slug": "surti-mix",
+      "categorySlug": "mixes-bhel",
+      "sortOrder": 19,
+      "images": [
+        {
+          "url": "/images/products/bowl-surti-mix.webp",
+          "alt": "Photo of Surti Mix",
+          "objectKey": null
+        },
+        {
+          "url": "/images/products/pack-surti-mix.webp",
+          "alt": "Photo of Surti Mix",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Marwadi Mix",
+      "slug": "marwadi-mix",
+      "categorySlug": "mixes-bhel",
+      "sortOrder": 20,
+      "images": [
+        {
+          "url": "/images/products/bowl-marwadi-mix-2.webp",
+          "alt": "Photo of Marwadi Mix",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Nadiyadi Mix",
+      "slug": "nadiyadi-mix",
+      "categorySlug": "mixes-bhel",
+      "sortOrder": 21,
+      "images": [
+        {
+          "url": "/images/products/bowl-nadiyadi-mix.webp",
+          "alt": "Photo of Nadiyadi Mix",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Navratan Mix",
+      "slug": "navratan-mix",
+      "categorySlug": "mixes-bhel",
+      "sortOrder": 22,
+      "images": [
+        {
+          "url": "/images/products/bowl-navratan-mix-2.webp",
+          "alt": "Photo of Navratan Mix",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Punjabi Mix",
+      "slug": "punjabi-mix",
+      "categorySlug": "mixes-bhel",
+      "sortOrder": 23,
+      "images": [
+        {
+          "url": "/images/products/bowl-punjabi-mix-3.webp",
+          "alt": "Photo of Punjabi Mix",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Punjabi Tadka",
+      "slug": "punjabi-tadka",
+      "categorySlug": "mixes-bhel",
+      "sortOrder": 24,
+      "images": [
+        {
+          "url": "/images/products/bowl-punjabi-tadka.webp",
+          "alt": "Photo of Punjabi Tadka",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Tikha Bhel",
+      "slug": "tikha-bhel",
+      "categorySlug": "mixes-bhel",
+      "sortOrder": 25,
+      "images": [
+        {
+          "url": "/images/products/bowl-tikha-bhel.webp",
+          "alt": "Photo of Tikha Bhel",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Tikha Farali Chewda",
+      "slug": "tikha-farali-chewda",
+      "categorySlug": "chewda",
+      "sortOrder": 26,
+      "images": [
+        {
+          "url": "/images/products/bowl-tikha-farali.webp",
+          "alt": "Photo of Tikha Farali Chewda",
+          "objectKey": null
+        },
+        {
+          "url": "/images/products/pack-tikha-farali-chewda.webp",
+          "alt": "Photo of Tikha Farali Chewda",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Mitha Farali Chewda",
+      "slug": "mitha-farali-chewda",
+      "categorySlug": "chewda",
+      "sortOrder": 27,
+      "images": [
+        {
+          "url": "/images/products/bowl-mitha-farali.webp",
+          "alt": "Photo of Mitha Farali Chewda",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Pineapple Chewda",
+      "slug": "pineapple-chewda",
+      "categorySlug": "chewda",
+      "sortOrder": 28,
+      "images": [
+        {
+          "url": "/images/products/bowl-pineapple-chewda.webp",
+          "alt": "Photo of Pineapple Chewda",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Rice Poha Chewdo",
+      "slug": "rice-poha-chewdo",
+      "categorySlug": "chewda",
+      "sortOrder": 29,
+      "images": [
+        {
+          "url": "/images/products/bowl-rice-poha-chewdo.webp",
+          "alt": "Photo of Rice Poha Chewdo",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Bhatha Kani",
+      "slug": "bhatha-kani",
+      "categorySlug": "dal-kathol",
+      "sortOrder": 30,
+      "images": [
+        {
+          "url": "/images/products/pack-bhatha-kani.webp",
+          "alt": "Photo of Bhatha Kani",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Garlic Kani",
+      "slug": "garlic-kani",
+      "categorySlug": "dal-kathol",
+      "sortOrder": 31,
+      "images": [
+        {
+          "url": "/images/products/pack-garlic-kani.webp",
+          "alt": "Photo of Garlic Kani",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Methi Kani",
+      "slug": "methi-kani",
+      "categorySlug": "dal-kathol",
+      "sortOrder": 32,
+      "images": [
+        {
+          "url": "/images/products/bowl-methi-kani.webp",
+          "alt": "Photo of Methi Kani",
+          "objectKey": null
+        },
+        {
+          "url": "/images/products/bowl-methi-kani-top.webp",
+          "alt": "Photo of Methi Kani",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Masala Sing",
+      "slug": "masala-sing",
+      "categorySlug": "dal-kathol",
+      "sortOrder": 33,
+      "images": [
+        {
+          "url": "/images/products/bowl-masala-sing-2.webp",
+          "alt": "Photo of Masala Sing",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Soya Kathol",
+      "slug": "soya-kathol",
+      "categorySlug": "dal-kathol",
+      "sortOrder": 34,
+      "images": [
+        {
+          "url": "/images/products/bowl-soya-kathol-1.webp",
+          "alt": "Photo of Soya Kathol",
+          "objectKey": null
+        },
+        {
+          "url": "/images/products/bowl-soya-kathol-2.webp",
+          "alt": "Photo of Soya Kathol",
+          "objectKey": null
+        },
+        {
+          "url": "/images/products/bowl-soya-kathol-3.webp",
+          "alt": "Photo of Soya Kathol",
+          "objectKey": null
+        },
+        {
+          "url": "/images/products/bowl-soya-kathol-4.webp",
+          "alt": "Photo of Soya Kathol",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Chat Puri",
+      "slug": "chat-puri",
+      "categorySlug": "traditional-snacks",
+      "sortOrder": 35,
+      "images": [
+        {
+          "url": "/images/products/pack-chat-puri.webp",
+          "alt": "Photo of Chat Puri",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Fulwadi",
+      "slug": "fulwadi",
+      "categorySlug": "traditional-snacks",
+      "sortOrder": 36,
+      "images": [
+        {
+          "url": "/images/products/pack-fulwadi.webp",
+          "alt": "Photo of Fulwadi",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Limbu Mari Bhajiya",
+      "slug": "limbu-mari-bhajiya",
+      "categorySlug": "traditional-snacks",
+      "sortOrder": 37,
+      "images": [
+        {
+          "url": "/images/products/pack-limbu-mari-bhajiya-pouch.webp",
+          "alt": "Photo of Limbu Mari Bhajiya",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Masala Boondi",
+      "slug": "masala-boondi",
+      "categorySlug": "traditional-snacks",
+      "sortOrder": 38,
+      "images": [
+        {
+          "url": "/images/products/bowl-masala-boondi.webp",
+          "alt": "Photo of Masala Boondi",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Plain Boondi",
+      "slug": "plain-boondi",
+      "categorySlug": "traditional-snacks",
+      "sortOrder": 39,
+      "images": [
+        {
+          "url": "/images/products/bowl-plain-boondi.webp",
+          "alt": "Photo of Plain Boondi",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Papad Pauva",
+      "slug": "papad-pauva",
+      "categorySlug": "traditional-snacks",
+      "sortOrder": 40,
+      "images": [
+        {
+          "url": "/images/products/bowl-papad-pauva.webp",
+          "alt": "Photo of Papad Pauva",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Shing Bhajiya",
+      "slug": "shing-bhajiya",
+      "categorySlug": "traditional-snacks",
+      "sortOrder": 41,
+      "images": [
+        {
+          "url": "/images/products/bowl-shing-bhajiya-1.webp",
+          "alt": "Photo of Shing Bhajiya",
+          "objectKey": null
+        }
+      ]
+    },
+    {
+      "name": "Tikhi Fafdi",
+      "slug": "tikhi-fafdi",
+      "categorySlug": "traditional-snacks",
+      "sortOrder": 42,
+      "images": [
+        {
+          "url": "/images/products/bowl-tikhi-fafdi-1.webp",
+          "alt": "Photo of Tikhi Fafdi",
+          "objectKey": null
+        }
+      ]
+    }
+  ]
+}

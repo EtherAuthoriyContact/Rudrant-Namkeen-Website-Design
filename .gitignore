@@ -32,6 +32,8 @@ node_modules
 /connect.lock
 /coverage
 /generated-artifacts/
+/artifacts/rudrant-shop/public/uploads/products/*
+!/artifacts/rudrant-shop/public/uploads/products/.gitkeep
 /libpeerconnection.log
 npm-debug.log
 yarn-error.log

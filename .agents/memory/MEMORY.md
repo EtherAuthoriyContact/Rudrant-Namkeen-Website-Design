@@ -1,1 +1,1 @@
-- [External hosting](external-hosting.md) — Rudrant's intended external host is Contabo.
+- [External hosting](external-hosting.md) — Use Contabo VPS with local PostgreSQL and product photos stored inside the project.

@@ -410,7 +410,7 @@ export const DeleteAdminCategoryResponse = zod.object({
 
 
 /**
- * @summary Prepare a direct product-image upload
+ * @summary Prepare a local product-image upload
  */
 export const createAdminUploadBodyFileNameMax = 255;
 
@@ -429,5 +429,18 @@ export const CreateAdminUploadResponse = zod.object({
   "publicUrl": zod.string().url(),
   "objectKey": zod.string()
 })
+
+
+/**
+ * @summary Store a prepared product image on the server
+ */
+export const uploadProductImagePathFileNameRegExp = new RegExp('^[a-f0-9-]+\\.(jpg|png|webp)$');
+
+
+export const UploadProductImageParams = zod.object({
+  "fileName": zod.coerce.string().regex(uploadProductImagePathFileNameRegExp)
+})
+
+export const UploadProductImageResponse = zod.void()
 
 

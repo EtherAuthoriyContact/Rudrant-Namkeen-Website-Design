@@ -23,3 +23,6 @@ timeoutMs = 20000
 
 [userenv.shared]
 VITE_RUDRANT_WHATSAPP_NUMBER = "919265179592"
+
+[userenv.development]
+ADMIN_EMAIL = "yogeshp@etherauthority.io"

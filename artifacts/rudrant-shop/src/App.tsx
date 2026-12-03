@@ -27,6 +27,14 @@ const heroImage = '/images/products/bowl-rudrant-bhel-front-2.webp';
 const storyImage = '/images/products/bowl-masala-gathiya-1.webp';
 const whatsappNumber = (import.meta.env.VITE_RUDRANT_WHATSAPP_NUMBER as string | undefined) || '919265179592';
 const publicSiteUrl = ((import.meta.env.VITE_SITE_URL as string | undefined) || 'https://rudrantnamkeen.com').replace(/\/+$/, '');
+const categoryArtwork: Record<string, { src: string; alt: string }> = {
+  gathiya: { src: '/images/categories/gathiya.webp', alt: 'A bowl of Bhavnagari Gathiya' },
+  sev: { src: '/images/categories/sev.webp', alt: 'A bowl of Fudina Sev' },
+  'mixes-bhel': { src: '/images/categories/mixes-bhel.webp', alt: 'A bowl of Rudrant Bhel Mix' },
+  chewda: { src: '/images/categories/chewda.webp', alt: 'A bowl of Diet Chevda' },
+  'dal-kathol': { src: '/images/categories/dal-kathol.webp', alt: 'A bowl of Kathol Mix' },
+  'traditional-snacks': { src: '/images/categories/traditional-snacks.webp', alt: 'A bowl of Fulwadi' },
+};
 
 function useDocumentMeta(title: string, description: string, path: string, noIndex = false, imagePath?: string) {
   useEffect(() => {
@@ -196,10 +204,16 @@ function HomePage() {
         {fullCatalog.isLoading ? <div className="r-skeleton" style={{ height: 175 }} /> :
           fullCatalog.isError ? <div className="r-empty"><strong>Categories are taking a moment.</strong><p><button className="r-text-link" onClick={() => fullCatalog.refetch()}>Reload categories</button></p></div> :
             categories.length ? <div className="r-category-grid">
-              {categories.map((category, index) => <a key={category.id} href="#our-range" className="r-category-tile" onClick={() => { setActiveCategory(category.slug); setShowAll(false); }}>
-                <span className="r-category-number">0{index + 1}</span><span className="r-category-glyph">{category.name.slice(0, 1)}</span>
+              {categories.map((category, index) => {
+                const artwork = categoryArtwork[category.slug];
+                return <a key={category.id} href="#our-range" className="r-category-tile" onClick={() => { setActiveCategory(category.slug); setShowAll(false); }}>
+                <div className={`r-category-art${artwork ? '' : ' is-placeholder'}`}>
+                  {artwork && <img src={artwork.src} alt={artwork.alt} loading="lazy" />}
+                  <span className="r-category-number">0{index + 1}</span><span className="r-category-glyph">{category.name.slice(0, 1)}</span>
+                </div>
                 <strong>{category.name}</strong><small>{category.productCount} {category.productCount === 1 ? 'product' : 'products'} in the range</small>
-              </a>)}
+              </a>;
+              })}
             </div> : <div className="r-empty"><strong>No categories to browse yet.</strong><p>Check back soon as the Rudrant catalogue grows.</p></div>}
       </div>
     </section>
@@ -241,7 +255,10 @@ function HomePage() {
 function ProductPage({ slug }: { slug: string }) {
   const detail = useGetProductDetails(slug);
   const [activeImage, setActiveImage] = useState(0);
-  useEffect(() => setActiveImage(0), [slug]);
+  useEffect(() => {
+    setActiveImage(0);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [slug]);
   const productForMeta = detail.data?.product;
   useDocumentMeta(
     productForMeta ? `${productForMeta.name} | Rudrant Namkeen` : 'Rudrant Namkeen product details',
@@ -469,7 +486,7 @@ function ProductEditor({ id }: { id?: number }) {
       for (const file of supported) {
         if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) throw new Error(`${file.name} is not a supported JPEG, PNG or WebP image.`);
         const presigned = await createUpload.mutateAsync({ data: { fileName: file.name, contentType: file.type as 'image/jpeg' | 'image/png' | 'image/webp', size: file.size } });
-        const response = await fetch(presigned.uploadUrl, { method: 'PUT', headers: { 'Content-Type': file.type }, body: file });
+        const response = await fetch(presigned.uploadUrl, { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': file.type }, body: file });
         if (!response.ok) throw new Error(`Upload failed for ${file.name}. Please try again.`);
         uploaded.push({ url: presigned.publicUrl, alt: `${draft.name || 'Rudrant product'} product photo`, objectKey: presigned.objectKey });
       }

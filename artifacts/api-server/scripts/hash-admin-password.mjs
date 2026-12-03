@@ -10,7 +10,7 @@ if (!stdin.isTTY || typeof stdin.setRawMode !== "function") {
 emitKeypressEvents(stdin);
 stdin.setRawMode(true);
 stdin.resume();
-stdout.write("Admin password (minimum 12 characters): ");
+process.stderr.write("Admin password (minimum 12 characters): ");
 
 const password = await new Promise((resolve, reject) => {
   let value = "";
@@ -22,7 +22,7 @@ const password = await new Promise((resolve, reject) => {
     }
     if (key.name === "return" || key.name === "enter") {
       cleanup();
-      stdout.write("\n");
+      process.stderr.write("\n");
       resolve(value);
       return;
     }

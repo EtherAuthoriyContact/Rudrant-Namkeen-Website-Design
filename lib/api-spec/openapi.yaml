@@ -352,7 +352,7 @@ paths:
     post:
       operationId: createAdminUpload
       tags: [admin]
-      summary: Prepare a direct product-image upload
+      summary: Prepare a local product-image upload
       security:
         - AdminSessionCookie: []
       requestBody:
@@ -363,15 +363,55 @@ paths:
               $ref: "#/components/schemas/UploadRequest"
       responses:
         "200":
-          description: Short-lived upload URL
+          description: Same-origin URL for uploading the image
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/UploadResponse"
+        "400":
+          description: Invalid image type or size
         "401":
           description: Admin sign-in required
-        "503":
-          description: S3-compatible storage is not configured
+  /admin/uploads/local/{fileName}:
+    put:
+      operationId: uploadProductImage
+      tags: [admin]
+      summary: Store a prepared product image on the server
+      security:
+        - AdminSessionCookie: []
+      parameters:
+        - in: path
+          name: fileName
+          required: true
+          schema:
+            type: string
+            pattern: "^[a-f0-9-]+\\.(jpg|png|webp)$"
+      requestBody:
+        required: true
+        content:
+          image/jpeg:
+            schema:
+              type: string
+              format: binary
+          image/png:
+            schema:
+              type: string
+              format: binary
+          image/webp:
+            schema:
+              type: string
+              format: binary
+      responses:
+        "204":
+          description: Image saved to local project storage
+        "400":
+          description: Invalid image data
+        "401":
+          description: Admin sign-in required
+        "409":
+          description: Upload already exists
+        "413":
+          description: Image is larger than 8 MB
 components:
   schemas:
     HealthStatus:

@@ -10,7 +10,7 @@ if (!rawPort) {
 }
 
 const port = Number(rawPort);
-const host = process.env["HOST"] ?? "0.0.0.0";
+const host = process.env["HOST"] || "0.0.0.0";
 
 if (Number.isNaN(port) || port <= 0) {
   throw new Error(`Invalid PORT value: "${rawPort}"`);

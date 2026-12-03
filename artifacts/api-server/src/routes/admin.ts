@@ -1,6 +1,6 @@
 import { rateLimit } from "express-rate-limit";
 import { and, asc, count, desc, eq } from "drizzle-orm";
-import { Router, type IRouter, type Response } from "express";
+import { raw, Router, type IRouter, type Request, type Response } from "express";
 import {
   CreateAdminCategoryBody,
   CreateAdminCategoryResponse,
@@ -53,7 +53,8 @@ import { verifyAdminPassword } from "../lib/adminPassword";
 import {
   createProductImageUpload,
   InvalidProductImageError,
-  StorageConfigurationError,
+  ProductImageAlreadyExistsError,
+  storeProductImageUpload,
 } from "../lib/productImageStorage";
 
 const router: IRouter = Router();
@@ -69,6 +70,9 @@ const loginLimit = rateLimit({
 
 function isSafeProductImage(image: ProductImage): boolean {
   if (image.url.startsWith("/images/products/")) return true;
+  if (/^\/uploads\/products\/[a-f0-9-]+\.(jpg|png|webp)$/i.test(image.url)) {
+    return true;
+  }
   try {
     return new URL(image.url).protocol === "https:";
   } catch {
@@ -95,6 +99,56 @@ function validProductImages(images: ProductImage[]): boolean {
 
 function invalidImageList(res: Response): void {
   res.status(400).json({ error: "One or more product photos are invalid." });
+}
+
+function publicOrigin(req: Request): string {
+  const requestHost = req.get("host");
+  const browserOrigin = req.get("origin");
+  if (browserOrigin && requestHost) {
+    try {
+      const parsed = new URL(browserOrigin);
+      const validProtocol =
+        parsed.protocol === "https:" ||
+        (process.env.NODE_ENV !== "production" && parsed.protocol === "http:");
+      if (
+        validProtocol &&
+        (parsed.host === requestHost || process.env.NODE_ENV !== "production")
+      ) {
+        return parsed.origin;
+      }
+    } catch {
+      // Fall back to the trusted proxy headers below.
+    }
+  }
+
+  const configuredOrigin = process.env.PUBLIC_SITE_URL?.trim();
+  if (configuredOrigin) {
+    const parsed = new URL(configuredOrigin);
+    if (
+      (parsed.protocol === "https:" || parsed.protocol === "http:") &&
+      (process.env.NODE_ENV !== "production" || parsed.protocol === "https:")
+    ) {
+      return parsed.origin;
+    }
+    throw new Error("PUBLIC_SITE_URL must be an HTTPS origin in production.");
+  }
+
+  const forwardedProtocol = req
+    .get("x-forwarded-proto")
+    ?.split(",")[0]
+    ?.trim()
+    .toLowerCase();
+  const protocol =
+    forwardedProtocol === "https" || forwardedProtocol === "http"
+      ? forwardedProtocol
+      : req.protocol;
+  if (!requestHost) {
+    throw new Error("The request host is missing.");
+  }
+  if (process.env.NODE_ENV === "production" && protocol !== "https") {
+    throw new Error("Product uploads require HTTPS in production.");
+  }
+  return `${protocol}://${requestHost}`;
 }
 
 router.get("/admin/session", (req, res): void => {
@@ -471,27 +525,58 @@ router.post(
       return;
     }
     try {
-      const upload = await createProductImageUpload({
-        contentType: parsed.data.contentType,
-        size: parsed.data.size,
-      });
+      const upload = createProductImageUpload(parsed.data, publicOrigin(req));
       res.json(CreateAdminUploadResponse.parse(upload));
     } catch (error) {
-      if (error instanceof StorageConfigurationError) {
-        res.status(503).json({
-          error:
-            "Product image storage is not configured. Set the S3-compatible storage environment variables before uploading.",
-        });
-        return;
-      }
       if (error instanceof InvalidProductImageError) {
         res.status(400).json({ error: error.message });
         return;
       }
       req.log.error({ err: error }, "Could not prepare product image upload");
-      res.status(502).json({
-        error: "The image-storage provider could not prepare an upload.",
+      res.status(500).json({
+        error: "Could not prepare the product photo upload.",
       });
+    }
+  },
+);
+
+router.put(
+  "/admin/uploads/local/:fileName",
+  requireAdmin,
+  raw({
+    type: ["image/jpeg", "image/png", "image/webp"],
+    limit: "8mb",
+    inflate: false,
+  }),
+  async (req, res): Promise<void> => {
+    const fileName = Array.isArray(req.params.fileName)
+      ? req.params.fileName[0]
+      : req.params.fileName;
+    const contentType =
+      req.get("content-type")?.split(";")[0]?.trim().toLowerCase() ?? "";
+    if (!fileName || !Buffer.isBuffer(req.body)) {
+      res.status(400).json({ error: "The product photo upload is invalid." });
+      return;
+    }
+
+    try {
+      await storeProductImageUpload({
+        fileName,
+        contentType,
+        body: req.body,
+      });
+      res.status(204).end();
+    } catch (error) {
+      if (error instanceof InvalidProductImageError) {
+        res.status(400).json({ error: error.message });
+        return;
+      }
+      if (error instanceof ProductImageAlreadyExistsError) {
+        res.status(409).json({ error: error.message });
+        return;
+      }
+      req.log.error({ err: error }, "Could not save product photo locally");
+      res.status(500).json({ error: "Could not save the product photo." });
     }
   },
 );

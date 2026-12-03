@@ -43,6 +43,14 @@ const errorHandler: ErrorRequestHandler = (error, req, res, next) => {
     next(error);
     return;
   }
+  const statusCode =
+    typeof error === "object" && error !== null && "status" in error
+      ? Number(error.status)
+      : undefined;
+  if (statusCode === 413) {
+    res.status(413).json({ error: "Product photos must be 8 MB or smaller." });
+    return;
+  }
   const databaseCode =
     typeof error === "object" && error !== null && "code" in error
       ? String(error.code)

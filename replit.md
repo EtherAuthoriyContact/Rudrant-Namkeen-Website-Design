@@ -41,13 +41,13 @@ The live site is an ecommerce-style product catalogue with WhatsApp inquiries, n
 - No cart, card payments or checkout; inquiries go to WhatsApp.
 - WhatsApp number: `+91 92651 79592`; configure it with `VITE_RUDRANT_WHATSAPP_NUMBER`.
 - Product names and photography come from the supplied catalogue. Do not invent prices, pack sizes, ingredients, or product claims.
-- Build for standard Node.js, PostgreSQL (`DATABASE_URL`), and S3-compatible image storage. Do not make the live app depend on Replit Auth, App Storage, or Replit-only APIs.
+- Build for a Contabo VPS with local PostgreSQL (`DATABASE_URL`) and product photos stored under `artifacts/rudrant-shop/public/uploads/products`. Do not make the live app depend on Replit Auth, App Storage, S3, or Replit-only APIs.
 - Admin sign-in uses `ADMIN_EMAIL`, a scrypt `ADMIN_PASSWORD_HASH`, and `SESSION_SECRET`; never commit or print credentials.
 
 ## Gotchas
 
 - External hosting should serve the Vite build and proxy `/api` to the Express server on the same origin so the admin cookie works without permissive cross-origin settings.
-- Product uploads require an S3-compatible bucket and public read/CDN URL. Configure bucket CORS for the public website origin and `PUT` uploads.
+- Product uploads are authenticated, saved to the project-local uploads directory, and served by the external web server at `/uploads/products/`.
 - Apply checked-in database migrations to a new external Postgres database, then run the catalogue seed once. Do not rely on data in the Replit development database for the external deployment.
 
 ## Pointers

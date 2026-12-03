@@ -27,6 +27,7 @@ Start from `.env.example`. Set these values in the external host's environment m
 - `S3_FORCE_PATH_STYLE=true`: only for providers that require path-style bucket URLs
 - `VITE_RUDRANT_WHATSAPP_NUMBER`: business number in international digits, without `+` or spaces
 - `VITE_SITE_URL` and `PUBLIC_SITE_URL`: the public site origin, `https://rudrantnamkeen.com`
+- `HOST=127.0.0.1`: bind the API to loopback when Nginx runs on the same VPS; otherwise omit it or use the host required by your platform
 - `TRUST_PROXY=1`: when the API is behind one trusted reverse proxy
 
 Never put secret values in `.env.example`, source control, or frontend variables. Only variables beginning with `VITE_` are compiled into the public website.
@@ -117,3 +118,7 @@ Configure bucket CORS for the actual storefront origin. Example for `https://rud
 ```
 
 The configured public base URL must be able to read uploaded image objects. Keep bucket credentials private and restrict them to the required bucket operations.
+
+## Guided Contabo setup
+
+The checked-in `deploy/contabo/README.md` explains how to create a source release, transfer it to the VPS, install the local database/API/Nginx configuration without overwriting existing Rudrant services, then point DNS and enable HTTPS. The installer deliberately does not configure the admin login or future photo uploads; those need their separate production setup.
